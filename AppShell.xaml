@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    AppShell: Uygulamanın iskeleti.
+    Soldaki açılır menü (Flyout) ile 4 sayfa arasında geçiş yapılır.
+    İlk FlyoutItem (Ana Sayfa) uygulama açıldığında gösterilen sayfadır.
+-->
+<Shell
+    x:Class="GorselOdev2.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:GorselOdev2.Views"
+    Title="Görsel Programlama Ödev 2"
+    FlyoutBehavior="Flyout"
+    FlyoutBackgroundColor="{StaticResource KartRenk}"
+    Shell.BackgroundColor="{StaticResource SiyahRenk}"
+    Shell.ForegroundColor="{StaticResource AnaRenk}"
+    Shell.TitleColor="White">
+
+    <!-- Menünün üst kısmı: kısa bir başlık alanı -->
+    <Shell.FlyoutHeader>
+        <Grid BackgroundColor="{StaticResource SiyahRenk}" Padding="20,28,20,20" RowSpacing="2">
+            <Label Text="BSM352" TextColor="{StaticResource AnaRenk}" FontFamily="OpenSansSemibold" FontSize="13" />
+            <Label Grid.Row="1" Text="Görsel Programlama" TextColor="White" FontFamily="OpenSansSemibold" FontSize="20" />
+            <Label Grid.Row="2" Text="Ödev 2" TextColor="{StaticResource AnaRenk}" FontSize="14" />
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- Sayfa 1 -->
+    <FlyoutItem Title="Ana Sayfa" Icon="ikon_ana.png" Route="anasayfa">
+        <ShellContent ContentTemplate="{DataTemplate views:AnaSayfa}" />
+    </FlyoutItem>
+
+    <!-- Sayfa 2 -->
+    <FlyoutItem Title="Kredi Hesaplama" Icon="ikon_kredi.png" Route="kredi">
+        <ShellContent ContentTemplate="{DataTemplate views:KrediHesaplamaSayfasi}" />
+    </FlyoutItem>
+
+    <!-- Sayfa 3 -->
+    <FlyoutItem Title="Vücut Kitle İndeksi" Icon="ikon_vki.png" Route="vki">
+        <ShellContent ContentTemplate="{DataTemplate views:VkiSayfasi}" />
+    </FlyoutItem>
+
+    <!-- Sayfa 4 -->
+    <FlyoutItem Title="Renk Seçici" Icon="ikon_renk.png" Route="renk">
+        <ShellContent ContentTemplate="{DataTemplate views:RenkSeciciSayfasi}" />
+    </FlyoutItem>
+
+</Shell>

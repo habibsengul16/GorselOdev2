@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Sayfa 3: Vücut Kitle İndeksi (VKİ)
+    Kullanılan kontroller: Slider (kilo, boy), Entry (değeri elle yazmak için), Label (değerler, sonuç),
+    ProgressBar (VKİ'nin ölçekteki yeri)
+    VKİ, slider veya kutudaki değer değiştikçe anlık hesaplanır (buton yoktur).
+-->
+<ContentPage
+    x:Class="GorselOdev2.Views.VkiSayfasi"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Vücut Kitle İndeksi"
+    Style="{StaticResource SayfaStili}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16" MaximumWidthRequest="560">
+
+            <!-- Başlık -->
+            <VerticalStackLayout Spacing="2">
+                <Label Text="Vücut Kitle İndeksi" Style="{StaticResource BaslikStili}" />
+                <Label Text="VKİ = Kilo / (Boy × Boy) · Değerleri değiştirdikçe sonuç anında güncellenir."
+                       Style="{StaticResource AciklamaStili}" />
+            </VerticalStackLayout>
+
+            <!-- ===== Giriş kartı ===== -->
+            <Border Style="{StaticResource KartStili}">
+                <VerticalStackLayout Spacing="6">
+
+                    <!-- Kilo -->
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                        <Label Text="Kilo (kg)" Style="{StaticResource AlanEtiketStili}" />
+                        <Entry Grid.Column="1" x:Name="KiloEntry" Keyboard="Numeric" WidthRequest="90"
+                               HorizontalTextAlignment="End" TextColor="{StaticResource AnaRenkKoyu}"
+                               FontFamily="OpenSansSemibold" TextChanged="OnKiloEntryDegisti" />
+                        <Label Grid.Column="2" Text="kg" Style="{StaticResource AciklamaStili}" VerticalOptions="Center" />
+                    </Grid>
+                    <Slider x:Name="KiloSlider" Minimum="20" Maximum="250" Value="70"
+                            MinimumTrackColor="{StaticResource AnaRenk}"
+                            MaximumTrackColor="{StaticResource CizgiRenk}"
+                            ThumbColor="{StaticResource SiyahRenk}"
+                            ValueChanged="OnKiloSliderDegisti" />
+                    <Label x:Name="KiloEtiketi" Style="{StaticResource AciklamaStili}" />
+                    <Label x:Name="KiloHata" Style="{StaticResource HataStili}" />
+
+                    <!-- Boy -->
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Margin="0,12,0,0">
+                        <Label Text="Boy (cm)" Style="{StaticResource AlanEtiketStili}" />
+                        <Entry Grid.Column="1" x:Name="BoyEntry" Keyboard="Numeric" WidthRequest="90"
+                               HorizontalTextAlignment="End" TextColor="{StaticResource AnaRenkKoyu}"
+                               FontFamily="OpenSansSemibold" TextChanged="OnBoyEntryDegisti" />
+                        <Label Grid.Column="2" Text="cm" Style="{StaticResource AciklamaStili}" VerticalOptions="Center" />
+                    </Grid>
+                    <Slider x:Name="BoySlider" Minimum="100" Maximum="230" Value="170"
+                            MinimumTrackColor="{StaticResource AnaRenk}"
+                            MaximumTrackColor="{StaticResource CizgiRenk}"
+                            ThumbColor="{StaticResource SiyahRenk}"
+                            ValueChanged="OnBoySliderDegisti" />
+                    <Label x:Name="BoyEtiketi" Style="{StaticResource AciklamaStili}" />
+                    <Label x:Name="BoyHata" Style="{StaticResource HataStili}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ===== Sonuç kartı (siyah) ===== -->
+            <Border Style="{StaticResource KartStili}"
+                    BackgroundColor="{StaticResource SiyahRenk}" Stroke="{StaticResource SiyahRenk}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Vücut Kitle İndeksiniz" FontSize="14" TextColor="#BDBDBD"
+                           HorizontalTextAlignment="Center" />
+                    <Label x:Name="VkiDegerEtiketi" Text="-" FontSize="48" FontFamily="OpenSansSemibold"
+                           TextColor="{StaticResource AnaRenk}" HorizontalTextAlignment="Center" />
+
+                    <!-- Kategori rozeti: rengi kategoriye göre değişir -->
+                    <Border x:Name="KategoriRozeti" StrokeThickness="0" StrokeShape="RoundRectangle 16"
+                            Padding="16,6" HorizontalOptions="Center" BackgroundColor="#333333">
+                        <Label x:Name="KategoriEtiketi" Text="-" FontFamily="OpenSansSemibold"
+                               FontSize="15" TextColor="White" HorizontalTextAlignment="Center" />
+                    </Border>
+
+                    <!-- Ölçek: VKİ 10 ile 45 arasında nerede? -->
+                    <ProgressBar x:Name="VkiOlcek" Progress="0" Margin="0,12,0,0"
+                                 ProgressColor="{StaticResource AnaRenk}" />
+                    <Grid ColumnDefinitions="*,*,*">
+                        <Label Text="Zayıf" FontSize="11" TextColor="#9E9E9E" />
+                        <Label Grid.Column="1" Text="Normal" FontSize="11" TextColor="#9E9E9E"
+                               HorizontalTextAlignment="Center" />
+                        <Label Grid.Column="2" Text="Obez" FontSize="11" TextColor="#9E9E9E"
+                               HorizontalTextAlignment="End" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Kategori tablosu: kullanıcıya bilgi -->
+            <Border Style="{StaticResource KartStili}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="VKİ Aralıkları" Style="{StaticResource AlanEtiketStili}" Margin="0,0,0,4" />
+                    <Label Style="{StaticResource AciklamaStili}" LineHeight="1.3"
+                           Text="16'dan küçük: İleri Düzeyde Zayıf&#10;16 – 16,99: Orta Düzeyde Zayıf&#10;17 – 18,49: Hafif Düzeyde Zayıf&#10;18,50 – 24,9: Normal Kilolu&#10;25 – 29,99: Hafif Şişman / Fazla Kilolu&#10;30 – 34,99: 1. Derece Obez&#10;35 – 39,99: 2. Derece Obez&#10;40 ve üzeri: 3. Derece Obez / Morbid Obez" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

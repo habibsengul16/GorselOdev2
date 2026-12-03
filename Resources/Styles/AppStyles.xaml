@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Uygulamaya özel renkler ve stiller.
+    Tüm sayfalar aynı görünümü kullansın diye ortak stiller burada tanımlanır.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Renk paleti -->
+    <!-- Tema: turuncu + siyah -->
+    <Color x:Key="AnaRenk">#F97316</Color>          <!-- turuncu: butonlar, vurgular -->
+    <Color x:Key="AnaRenkKoyu">#C2410C</Color>      <!-- koyu turuncu: beyaz zeminde yazı/başlık -->
+    <Color x:Key="AnaRenkAcik">#FFEDD5</Color>      <!-- açık turuncu: rozet zemini -->
+    <Color x:Key="SiyahRenk">#111111</Color>        <!-- siyah: üst çubuk, menü, ikincil buton -->
+    <Color x:Key="ArkaPlan">#F5F5F4</Color>
+    <Color x:Key="KartRenk">#FFFFFF</Color>
+    <Color x:Key="YaziKoyu">#111111</Color>
+    <Color x:Key="YaziSoluk">#6B6B6B</Color>
+    <Color x:Key="HataRenk">#DC2626</Color>
+    <Color x:Key="CizgiRenk">#E7E5E4</Color>
+
+    <!-- Sayfaların arka planı -->
+    <Style x:Key="SayfaStili" TargetType="ContentPage">
+        <Setter Property="BackgroundColor" Value="{StaticResource ArkaPlan}" />
+    </Style>
+
+    <!-- Beyaz, köşeleri yuvarlatılmış kart -->
+    <Style x:Key="KartStili" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource KartRenk}" />
+        <Setter Property="Stroke" Value="{StaticResource CizgiRenk}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+        <Setter Property="Padding" Value="20" />
+        <Setter Property="Shadow">
+            <Shadow Brush="#33000000" Offset="0,4" Radius="12" Opacity="0.25" />
+        </Setter>
+    </Style>
+
+    <!-- Sayfa başlığı -->
+    <Style x:Key="BaslikStili" TargetType="Label">
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="TextColor" Value="{StaticResource YaziKoyu}" />
+    </Style>
+
+    <!-- Başlık altındaki açıklama -->
+    <Style x:Key="AciklamaStili" TargetType="Label">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="TextColor" Value="{StaticResource YaziSoluk}" />
+    </Style>
+
+    <!-- Form alanı etiketi -->
+    <Style x:Key="AlanEtiketStili" TargetType="Label">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="TextColor" Value="{StaticResource YaziKoyu}" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <!-- Slider'ın yanındaki değer rozeti -->
+    <Style x:Key="DegerRozetStili" TargetType="Label">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="TextColor" Value="{StaticResource AnaRenkKoyu}" />
+        <Setter Property="HorizontalTextAlignment" Value="End" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <!-- Hata mesajı (alanın altında kırmızı yazı) -->
+    <Style x:Key="HataStili" TargetType="Label">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextColor" Value="{StaticResource HataRenk}" />
+        <Setter Property="IsVisible" Value="False" />
+    </Style>
+
+    <!-- Ana buton -->
+    <Style x:Key="AnaButonStili" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource AnaRenk}" />
+        <Setter Property="TextColor" Value="{StaticResource SiyahRenk}" />
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="HeightRequest" Value="48" />
+    </Style>
+
+    <!-- İkincil buton (siyah zemin, turuncu yazı) -->
+    <Style x:Key="IkincilButonStili" TargetType="Button" BasedOn="{StaticResource AnaButonStili}">
+        <Setter Property="BackgroundColor" Value="{StaticResource SiyahRenk}" />
+        <Setter Property="TextColor" Value="{StaticResource AnaRenk}" />
+    </Style>
+
+    <!-- Sonuç satırı: sol başlık, sağ değer -->
+    <Style x:Key="SonucBaslikStili" TargetType="Label">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="{StaticResource YaziSoluk}" />
+    </Style>
+    <Style x:Key="SonucDegerStili" TargetType="Label">
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        <Setter Property="TextColor" Value="{StaticResource YaziKoyu}" />
+        <Setter Property="HorizontalTextAlignment" Value="End" />
+    </Style>
+
+</ResourceDictionary>

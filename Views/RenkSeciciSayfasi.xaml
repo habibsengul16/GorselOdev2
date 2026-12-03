@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Sayfa 4: Renk Seçici
+    Kullanılan kontroller: Slider (R, G, B), Label (değerler, renk kodu), Button (kopyala, rastgele, uygula),
+    Entry (hex kodu elle girmek için)
+    Sayfanın arka plan rengi seçilen renge göre anlık değişir.
+-->
+<ContentPage
+    x:Class="GorselOdev2.Views.RenkSeciciSayfasi"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Renk Seçici">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16" MaximumWidthRequest="560">
+
+            <!-- ===== Kontrol kartı ===== -->
+            <Border Style="{StaticResource KartStili}">
+                <VerticalStackLayout Spacing="6">
+
+                    <Label Text="Renk Seçici" Style="{StaticResource BaslikStili}" />
+                    <Label Text="Kaydırıcılarla RGB değerlerini ayarlayın; arka plan anında değişir."
+                           Style="{StaticResource AciklamaStili}" Margin="0,0,0,8" />
+
+                    <!-- Kırmızı -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Kırmızı (R)" Style="{StaticResource AlanEtiketStili}" TextColor="#DC2626" />
+                        <Label Grid.Column="1" x:Name="KirmiziEtiketi" Text="0" Style="{StaticResource DegerRozetStili}" />
+                    </Grid>
+                    <Slider x:Name="KirmiziSlider" Minimum="0" Maximum="255"
+                            MinimumTrackColor="#DC2626" MaximumTrackColor="{StaticResource CizgiRenk}"
+                            ThumbColor="#DC2626" ValueChanged="OnRenkDegisti" />
+
+                    <!-- Yeşil -->
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                        <Label Text="Yeşil (G)" Style="{StaticResource AlanEtiketStili}" TextColor="#16A34A" />
+                        <Label Grid.Column="1" x:Name="YesilEtiketi" Text="0" Style="{StaticResource DegerRozetStili}" />
+                    </Grid>
+                    <Slider x:Name="YesilSlider" Minimum="0" Maximum="255"
+                            MinimumTrackColor="#16A34A" MaximumTrackColor="{StaticResource CizgiRenk}"
+                            ThumbColor="#16A34A" ValueChanged="OnRenkDegisti" />
+
+                    <!-- Mavi -->
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                        <Label Text="Mavi (B)" Style="{StaticResource AlanEtiketStili}" TextColor="#2563EB" />
+                        <Label Grid.Column="1" x:Name="MaviEtiketi" Text="0" Style="{StaticResource DegerRozetStili}" />
+                    </Grid>
+                    <Slider x:Name="MaviSlider" Minimum="0" Maximum="255"
+                            MinimumTrackColor="#2563EB" MaximumTrackColor="{StaticResource CizgiRenk}"
+                            ThumbColor="#2563EB" ValueChanged="OnRenkDegisti" />
+
+                    <!-- Oluşturulan renk kodu (siyah kutu) -->
+                    <Border BackgroundColor="{StaticResource SiyahRenk}" StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12" Padding="16,12" Margin="0,12,0,0">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                            <!-- Küçük renk önizlemesi -->
+                            <Border x:Name="RenkOnizleme" WidthRequest="36" HeightRequest="36"
+                                    StrokeShape="RoundRectangle 8" Stroke="White" StrokeThickness="2" />
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label x:Name="RenkKoduEtiketi" Text="#000000" FontSize="24"
+                                       FontFamily="OpenSansSemibold" TextColor="{StaticResource AnaRenk}" />
+                                <Label x:Name="RgbEtiketi" Text="rgb(0, 0, 0)" FontSize="12" TextColor="#BDBDBD" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                    <!-- Butonlar -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,8,0,0">
+                        <Button Text="Kopyala" Style="{StaticResource AnaButonStili}" Clicked="OnKopyalaClicked" />
+                        <Button Grid.Column="1" Text="Rastgele Renk" Style="{StaticResource IkincilButonStili}"
+                                Clicked="OnRastgeleClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ===== Hex kodu ile renk girme (validasyonlu) ===== -->
+            <Border Style="{StaticResource KartStili}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Kod ile Renk Gir" Style="{StaticResource AlanEtiketStili}" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <Entry x:Name="HexEntry" Placeholder="#FF8800" MaxLength="7"
+                               TextColor="{StaticResource YaziKoyu}" TextChanged="OnHexDegisti"
+                               Completed="OnUygulaClicked" />
+                        <Button Grid.Column="1" Text="Uygula" Style="{StaticResource AnaButonStili}"
+                                WidthRequest="100" Clicked="OnUygulaClicked" />
+                    </Grid>
+                    <Label x:Name="HexHata" Style="{StaticResource HataStili}" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

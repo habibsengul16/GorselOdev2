@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Sayfa 2: Kredi Hesaplama
+    Kullanılan kontroller: Picker (kredi türü), Entry (tutar, faiz), RadioButton (oran tipi),
+    Slider (vade), Button (hesapla, temizle), Label (sonuçlar ve hata mesajları)
+-->
+<ContentPage
+    x:Class="GorselOdev2.Views.KrediHesaplamaSayfasi"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Kredi Hesaplama"
+    Style="{StaticResource SayfaStili}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16" MaximumWidthRequest="560">
+
+            <!-- Başlık -->
+            <VerticalStackLayout Spacing="2">
+                <Label Text="Kredi Hesaplama" Style="{StaticResource BaslikStili}" />
+                <Label Text="Kredi türünü seçin, bilgileri girin ve Hesapla'ya basın."
+                       Style="{StaticResource AciklamaStili}" />
+            </VerticalStackLayout>
+
+            <!-- ===== Giriş kartı ===== -->
+            <Border Style="{StaticResource KartStili}">
+                <VerticalStackLayout Spacing="6">
+
+                    <!-- Kredi türü -->
+                    <Label Text="Kredi Türü" Style="{StaticResource AlanEtiketStili}" />
+                    <Picker x:Name="KrediTuruPicker" Title="Kredi türü seçiniz"
+                            TitleColor="{StaticResource YaziSoluk}"
+                            TextColor="{StaticResource YaziKoyu}"
+                            SelectedIndexChanged="OnKrediTuruDegisti" />
+                    <Label x:Name="VergiBilgiEtiketi" Style="{StaticResource AciklamaStili}" IsVisible="False" />
+                    <Label x:Name="KrediTuruHata" Style="{StaticResource HataStili}" />
+
+                    <!-- Kredi tutarı -->
+                    <Label Text="Kredi Tutarı (₺)" Style="{StaticResource AlanEtiketStili}" Margin="0,10,0,0" />
+                    <Entry x:Name="TutarEntry" Placeholder="Örn: 100000" Keyboard="Numeric"
+                           TextColor="{StaticResource YaziKoyu}" ClearButtonVisibility="WhileEditing"
+                           TextChanged="OnGirisDegisti" />
+                    <Label x:Name="TutarHata" Style="{StaticResource HataStili}" />
+
+                    <!-- Faiz oranı -->
+                    <Label Text="Faiz Oranı (%)" Style="{StaticResource AlanEtiketStili}" Margin="0,10,0,0" />
+                    <Entry x:Name="FaizEntry" Placeholder="Örn: 1,39" Keyboard="Numeric"
+                           TextColor="{StaticResource YaziKoyu}" ClearButtonVisibility="WhileEditing"
+                           TextChanged="OnGirisDegisti" />
+                    <!-- Oranın aylık mı yıllık mı girildiği (formül aylık oranla çalışır) -->
+                    <HorizontalStackLayout Spacing="16" RadioButtonGroup.GroupName="OranTipi">
+                        <RadioButton x:Name="AylikRadio" Content="Aylık" IsChecked="True"
+                                     TextColor="{StaticResource YaziKoyu}" />
+                        <RadioButton x:Name="YillikRadio" Content="Yıllık"
+                                     TextColor="{StaticResource YaziKoyu}" />
+                    </HorizontalStackLayout>
+                    <Label x:Name="FaizHata" Style="{StaticResource HataStili}" />
+
+                    <!-- Vade: slider + yanında seçilen değer -->
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,10,0,0">
+                        <Label Text="Vade (Ay)" Style="{StaticResource AlanEtiketStili}" />
+                        <Border Grid.Column="1" BackgroundColor="{StaticResource AnaRenkAcik}"
+                                StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="10,2">
+                            <Label x:Name="VadeEtiketi" Text="12 ay" Style="{StaticResource DegerRozetStili}" />
+                        </Border>
+                    </Grid>
+                    <Slider x:Name="VadeSlider" Minimum="1" Maximum="120" Value="12"
+                            MinimumTrackColor="{StaticResource AnaRenk}"
+                            MaximumTrackColor="{StaticResource CizgiRenk}"
+                            ThumbColor="{StaticResource SiyahRenk}"
+                            ValueChanged="OnVadeDegisti" />
+                    <Grid ColumnDefinitions="*,*">
+                        <Label Text="1 ay" Style="{StaticResource AciklamaStili}" />
+                        <Label Grid.Column="1" Text="120 ay" Style="{StaticResource AciklamaStili}"
+                               HorizontalTextAlignment="End" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Butonlar -->
+            <Grid ColumnDefinitions="2*,*" ColumnSpacing="12">
+                <Button x:Name="HesaplaButonu" Text="Hesapla" Style="{StaticResource AnaButonStili}"
+                        Clicked="OnHesaplaClicked" />
+                <Button Grid.Column="1" Text="Temizle" Style="{StaticResource IkincilButonStili}"
+                        Clicked="OnTemizleClicked" />
+            </Grid>
+
+            <!-- ===== Sonuç kartı (siyah) ===== -->
+            <Border x:Name="SonucKarti" Style="{StaticResource KartStili}"
+                    BackgroundColor="{StaticResource SiyahRenk}" Stroke="{StaticResource SiyahRenk}">
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
+                    <Label x:Name="SonucBaslik" Grid.ColumnSpan="2" Text="Sonuç"
+                           FontFamily="OpenSansSemibold" FontSize="16" TextColor="{StaticResource AnaRenk}" />
+
+                    <Label Grid.Row="1" Text="Aylık Taksit" Style="{StaticResource SonucBaslikStili}" TextColor="#BDBDBD" />
+                    <Label Grid.Row="1" Grid.Column="1" x:Name="TaksitEtiketi" Text="-"
+                           Style="{StaticResource SonucDegerStili}" TextColor="{StaticResource AnaRenk}" FontSize="22" />
+
+                    <Label Grid.Row="2" Text="Toplam Ödeme" Style="{StaticResource SonucBaslikStili}" TextColor="#BDBDBD" />
+                    <Label Grid.Row="2" Grid.Column="1" x:Name="ToplamEtiketi" Text="-"
+                           Style="{StaticResource SonucDegerStili}" TextColor="White" />
+
+                    <Label Grid.Row="3" Text="Toplam Faiz" Style="{StaticResource SonucBaslikStili}" TextColor="#BDBDBD" />
+                    <Label Grid.Row="3" Grid.Column="1" x:Name="FaizToplamEtiketi" Text="-"
+                           Style="{StaticResource SonucDegerStili}" TextColor="White" />
+
+                    <Label Grid.Row="4" Grid.ColumnSpan="2" x:Name="SonucAciklama"
+                           Text="Bilgileri girip Hesapla'ya basın." FontSize="12" TextColor="#9E9E9E" />
+                </Grid>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

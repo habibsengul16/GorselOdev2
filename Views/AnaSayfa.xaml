@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Sayfa 1: Ana Sayfa
+    Kullanılan kontroller: Image (profil fotoğrafı), Label (ad soyad, bilgiler), Button (kısayollar)
+-->
+<ContentPage
+    x:Class="GorselOdev2.Views.AnaSayfa"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Ana Sayfa"
+    Style="{StaticResource SayfaStili}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+
+            <!-- Üstteki siyah bant: sayfaya kimlik kartı görünümü verir -->
+            <Grid BackgroundColor="{StaticResource SiyahRenk}" HeightRequest="120" />
+
+            <!-- Profil kartı: siyah bandın üzerine biner (negatif üst boşluk) -->
+            <Border Style="{StaticResource KartStili}" Margin="20,-80,20,0" Padding="24,0,24,24"
+                    MaximumWidthRequest="480">
+                <VerticalStackLayout Spacing="6" HorizontalOptions="Fill">
+
+                    <!-- Profil fotoğrafı: turuncu çerçeveli yuvarlak -->
+                    <Border StrokeShape="Ellipse" Stroke="{StaticResource AnaRenk}" StrokeThickness="4"
+                            WidthRequest="132" HeightRequest="132" Margin="0,-66,0,8"
+                            HorizontalOptions="Center" BackgroundColor="{StaticResource KartRenk}">
+                        <Image x:Name="ProfilResmi" Source="profil.png" Aspect="AspectFill"
+                               WidthRequest="132" HeightRequest="132"
+                               SemanticProperties.Description="Habib Seyhan Şengül profil fotoğrafı" />
+                    </Border>
+
+                    <!-- Öğrencinin adı soyadı -->
+                    <Label x:Name="AdSoyadEtiketi" Text="Habib Seyhan Şengül"
+                           FontSize="26" FontFamily="OpenSansSemibold"
+                           TextColor="{StaticResource YaziKoyu}" HorizontalTextAlignment="Center" />
+
+                    <Label Text="Bartın Üniversitesi · Bilgisayar Mühendisliği"
+                           Style="{StaticResource AciklamaStili}" HorizontalTextAlignment="Center" />
+
+                    <!-- Ders / ödev rozeti -->
+                    <Border BackgroundColor="{StaticResource AnaRenkAcik}" StrokeThickness="0"
+                            StrokeShape="RoundRectangle 20" Padding="14,6" Margin="0,10,0,0"
+                            HorizontalOptions="Center">
+                        <Label Text="BSM352 Görsel Programlama · Ödev 2"
+                               FontFamily="OpenSansSemibold" FontSize="13"
+                               TextColor="{StaticResource AnaRenkKoyu}" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Kısayollar: diğer sayfalara hızlı geçiş -->
+            <VerticalStackLayout Spacing="12" Margin="20,24,20,24" MaximumWidthRequest="480">
+                <Label Text="Uygulamalar" Style="{StaticResource AlanEtiketStili}" />
+
+                <Button Text="Kredi Hesaplama" Style="{StaticResource AnaButonStili}"
+                        Clicked="OnKrediClicked" />
+                <Button Text="Vücut Kitle İndeksi" Style="{StaticResource IkincilButonStili}"
+                        Clicked="OnVkiClicked" />
+                <Button Text="Renk Seçici" Style="{StaticResource AnaButonStili}"
+                        Clicked="OnRenkClicked" />
+
+                <Label Text="Sayfalara sol üstteki menüden de ulaşabilirsiniz."
+                       Style="{StaticResource AciklamaStili}" HorizontalTextAlignment="Center"
+                       Margin="0,6,0,0" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
