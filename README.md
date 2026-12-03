@@ -2,4 +2,4 @@
 
 **Öğrenci:** Habib Seyhan Şengül
 
-🎥 **Video:** https://youtu.be/x9tJjG3zkpM
+ **Video:** https://youtu.be/x9tJjG3zkpM
